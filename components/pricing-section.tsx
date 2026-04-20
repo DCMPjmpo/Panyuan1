@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Check } from "lucide-react";
@@ -12,7 +11,7 @@ import { useRouter } from "next/navigation";
 import QRCode from "react-qr-code";
 import { useUser } from "@/hooks/use-user";
 import { useToast } from "@/hooks/use-toast";
-import { SUBSCRIPTION_TIERS, CREDITS_TIERS } from "@/config/subscriptions";
+import { SUBSCRIPTION_TIERS } from "@/config/subscriptions";
 import { ProductTier } from "@/types/subscriptions";
 
 interface PricingSectionProps {
@@ -40,7 +39,7 @@ export function PricingSection({ className }: PricingSectionProps) {
           toast({ title: "支付成功 🎉", description: "即将跳转到控制台..." });
           setTimeout(() => router.push("/dashboard"), 1500);
         }
-      } catch {}
+      } catch { }
     }, 2000);
     return () => clearInterval(timer);
   }, [qrModal]);
@@ -80,28 +79,13 @@ export function PricingSection({ className }: PricingSectionProps) {
           </p>
         </div>
 
-        <Tabs defaultValue="subscription" className="w-full flex flex-col items-center">
-          <TabsList className="mb-8">
-            <TabsTrigger value="subscription">订阅套餐</TabsTrigger>
-            <TabsTrigger value="credits">积分套餐</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="subscription" className="w-full">
-            <div className="grid gap-8 lg:grid-cols-3 max-w-6xl mx-auto">
-              {SUBSCRIPTION_TIERS.map((tier, index) => (
-                <PricingCard key={tier.id} tier={tier} index={index} isProcessing={isProcessing} onPurchase={handlePurchase} type="subscription" />
-              ))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="credits" className="w-full">
-            <div className="grid gap-8 lg:grid-cols-3 max-w-6xl mx-auto">
-              {CREDITS_TIERS.map((tier, index) => (
-                <PricingCard key={tier.id} tier={tier} index={index} isProcessing={isProcessing} onPurchase={handlePurchase} type="credits" />
-              ))}
-            </div>
-          </TabsContent>
-        </Tabs>
+        <div className="w-full">
+          <div className="grid gap-8 lg:grid-cols-4 max-w-6xl mx-auto">
+            {SUBSCRIPTION_TIERS.map((tier, index) => (
+              <PricingCard key={tier.id} tier={tier} index={index} isProcessing={isProcessing} onPurchase={handlePurchase} type="subscription" />
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* 微信支付二维码弹窗 */}

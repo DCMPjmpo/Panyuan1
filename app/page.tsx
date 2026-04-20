@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Shield, Globe, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Clock, TrendingUp, Users, CheckCircle2, Download, Play } from "lucide-react";
 import { PricingSection } from "@/components/pricing-section";
 
 export default function Home() {
@@ -21,15 +21,11 @@ export default function Home() {
               transition={{ duration: 0.5 }}
               className="space-y-4"
             >
-              <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">
-                v1.0 版本已上线
-              </div>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/60">
-                几天搭建你的 SaaS，<br className="hidden sm:inline" />
-                不必再等几个月。
+                律师龙虾，就用青狮龙虾
               </h1>
               <p className="text-xl text-muted-foreground max-w-[600px] mx-auto">
-                基于 Next.js、Supabase 和微信支付的生产级启动模板，帮助你节省 200+ 小时开发时间。
+                拥有 7x24 律师专属 AI 助理
               </p>
             </motion.div>
 
@@ -41,24 +37,38 @@ export default function Home() {
             >
               <Link href="/sign-up">
                 <Button size="lg" className="w-full sm:w-auto h-12 px-8 text-lg gap-2">
-                  立即开始 <ArrowRight className="w-4 h-4" />
+                  申请试用 <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <Link href="#features">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto h-12 px-8 text-lg">
-                  查看功能
-                </Button>
-              </Link>
+              <Button variant="outline" size="lg" className="w-full sm:w-auto h-12 px-8 text-lg gap-2">
+                查看安装视频 <Play className="w-4 h-4" />
+              </Button>
             </motion.div>
 
             <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="pt-8 flex items-center justify-center gap-4 text-sm text-muted-foreground"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="w-full max-w-2xl"
             >
-              <div className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-green-500"/> 无需信用卡</div>
-              <div className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-green-500"/> 7 天免费试用</div>
+              <div className="bg-background border rounded-xl p-6">
+                <h3 className="text-lg font-semibold mb-4">Windows / 电脑</h3>
+                <p className="text-muted-foreground mb-4">视网络情况，3 ~ 5 分钟安装完毕</p>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">1</div>
+                    <span>第一步：下载安装器（.exe）</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">2</div>
+                    <span>第二步：运行安装脚本</span>
+                  </div>
+                  <Button variant="secondary" className="mt-4 gap-2">
+                    <Download className="w-4 h-4" />
+                    下载安装器
+                  </Button>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -68,8 +78,8 @@ export default function Home() {
       <section id="features" className="py-20 bg-muted/50">
         <div className="container px-4 md:px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">你需要的核心能力都在这里</h2>
-            <p className="text-muted-foreground text-lg">采用现代技术栈，开箱即用。</p>
+            <h2 className="text-3xl font-bold mb-4">3 点选择青狮龙虾的理由</h2>
+            <p className="text-muted-foreground text-lg">专为律师而生，不是通用 AI 套壳</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -93,36 +103,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Social Proof / Stats */}
+      {/* Pricing Section */}
       <section className="py-20 border-y">
         <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, index) => (
-              <div key={index} className="space-y-2">
-                <div className="text-4xl font-bold text-primary">{stat.value}</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">{stat.label}</div>
-              </div>
-            ))}
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold mb-4">跟着镐赞养龙虾</h2>
+            <p className="text-muted-foreground text-lg">不用担心学不会——提供远程服务 & 会议答疑，让你真正养好龙虾</p>
+          </div>
+
+          <PricingSection/>
+
+          <div className="text-center mt-8">
+            <p className="text-sm text-muted-foreground">支持发票 · 支持公户付款</p>
           </div>
         </div>
       </section>
-      
-       {/* CTA Section */}
-       <section className="py-20 bg-primary text-primary-foreground">
-        <div className="container px-4 md:px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">准备好开始你的下一个产品了吗？</h2>
-            <p className="text-primary-foreground/80 mb-8 max-w-2xl mx-auto text-lg">
-              使用简易 SaaS 启动套件，更快完成从想法到上线。
-            </p>
-            <Link href="/sign-up">
-                <Button size="lg" variant="secondary" className="h-12 px-8 text-lg">
-                立即创建
-                </Button>
-            </Link>
-        </div>
-      </section>
-
-      <PricingSection/>
 
     </div>
   );
@@ -130,25 +125,19 @@ export default function Home() {
 
 const features = [
   {
-    title: "Next.js 14 App Router",
-    description: "基于 Next.js 14 与 Server Components，兼顾性能与 SEO。",
-    icon: <Zap className="w-6 h-6" />,
+    title: "节省90%的时间",
+    description: "省下一个助理的成本。处理卷宗、起草文书、整理庭审记录——过去需要一个助理干的活，龙虾全包。资深律师用龙虾，节省 90% 时间，省下一个助理的成本。",
+    icon: <Clock className="w-6 h-6" />,
   },
   {
-    title: "Supabase 认证与数据库",
-    description: "内置生产可用的用户认证与 PostgreSQL 数据能力。",
-    icon: <Shield className="w-6 h-6" />,
+    title: "跑赢80%的同行",
+    description: "拉平顶尖律师的专业差距。用你自己的 API Key，直连全球顶尖 AI 模型，让刚入行的律师也能用上行业大佬同等级的\"法律脑\"。跑赢 80% 的同行。",
+    icon: <TrendingUp className="w-6 h-6" />,
   },
   {
-    title: "微信支付集成",
-    description: "支持订阅、一次性购买与积分支付，适配国内场景。",
-    icon: <Globe className="w-6 h-6" />,
+    title: "提升3×运营能力",
+    description: "拥有一个运营团队。公众号、小红书、视频脚本、文章、出书……龙虾帮你一个人撑起律师品牌的全部内容运营，提升 3 倍运营能力，相当于拥有一支 3 人运营团队。",
+    icon: <Users className="w-6 h-6" />,
   },
 ];
 
-const stats = [
-  { value: "10x", label: "开发提效" },
-  { value: "100+", label: "UI 组件" },
-  { value: "TS", label: "TypeScript 优先" },
-  { value: "7x24", label: "持续迭代" },
-];
